@@ -1,4 +1,5 @@
-from dataclasses import dataclass, field
+
+from dataclasses import dataclass
 from datetime import date
 
 
@@ -25,7 +26,7 @@ class Book:
             raise ValueError("Total pages must be greater than zero.")
 
         if self.pages_read < 0 or self.pages_read > self.total_pages:
-            raise ValueError("Pages read must be between 0 and total pages.")
+            raise ValueError("Invalid pages read.")
 
     @property
     def is_completed(self):
@@ -33,10 +34,10 @@ class Book:
 
     def add_pages(self, pages):
         if pages <= 0:
-            raise ValueError("Pages must be greater than zero.")
+            raise ValueError("Pages must be positive.")
 
         if self.pages_read + pages > self.total_pages:
-            raise ValueError("Pages read cannot exceed total pages.")
+            raise ValueError("Pages exceed total pages.")
 
         self.pages_read += pages
 
@@ -46,7 +47,11 @@ class ReadingSession:
     book_title: str
     session_date: date
     pages_read: int
+    duration_minutes: int = 0
 
     def __post_init__(self):
         if self.pages_read <= 0:
-            raise ValueError("Pages read must be greater than zero.")
+            raise ValueError("Pages must be positive.")
+
+        if self.duration_minutes < 0:
+            raise ValueError("Duration cannot be negative.")
